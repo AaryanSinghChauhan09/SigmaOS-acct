@@ -91,15 +91,15 @@ fn main() -> ExitCode {
                 (Some(p), Some(c), Some(u), Some(g)) => {
                     let pid: u32 = match p.parse() {
                         Ok(v) => v,
-                        Err(_) => return fail(format!("bad pid: {p}")),
+                        Err(_) => return fail("bad pid: {p}"),
                     };
                     let uid: u32 = match u.parse() {
                         Ok(v) => v,
-                        Err(_) => return fail(format!("bad uid: {u}")),
+                        Err(_) => return fail("bad uid: {u}"),
                     };
                     let gid: u32 = match g.parse() {
                         Ok(v) => v,
-                        Err(_) => return fail(format!("bad gid: {g}")),
+                        Err(_) => return fail("bad gid: {g}"),
                     };
                     (pid, c.clone(), uid, gid)
                 }
@@ -107,7 +107,7 @@ fn main() -> ExitCode {
             };
             let args: Vec<String> = rest.iter().skip(4).cloned().collect();
             if !mgr.start_process(pid, comm, uid, gid, args) {
-                return fail(format!("process {pid} already tracked"));
+                return fail("process {pid} already tracked");
             }
             dirty = true;
         }
@@ -127,7 +127,7 @@ fn main() -> ExitCode {
                 }
             }
             if !mgr.update_process(pid, vals[0], vals[1], vals[2], vals[3]) {
-                return fail(format!("process {pid} not tracked"));
+                return fail("process {pid} not tracked");
             }
             dirty = true;
         }
@@ -136,18 +136,18 @@ fn main() -> ExitCode {
                 (Some(p), Some(s)) => {
                     let pid: u32 = match p.parse() {
                         Ok(v) => v,
-                        Err(_) => return fail(format!("bad pid: {p}")),
+                        Err(_) => return fail("bad pid: {p}"),
                     };
                     let status: i32 = match s.parse() {
                         Ok(v) => v,
-                        Err(_) => return fail(format!("bad status: {s}")),
+                        Err(_) => return fail("bad status: {s}"),
                     };
                     (pid, status)
                 }
                 _ => usage(),
             };
             if !mgr.end_process(pid, status) {
-                return fail(format!("process {pid} not tracked"));
+                return fail("process {pid} not tracked");
             }
             dirty = true;
         }
