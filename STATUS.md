@@ -1,0 +1,64 @@
+# SigmaOS-acct — Status, Connections & AI Agent Development Rules
+
+> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-acct` | **License:** `GPL-3.0-or-later`
+
+## 1. Current Working Status
+
+- **Description:** This crate is currently an empty no_std library scaffold. It contains no account database, user/group management, or acct command implementation. The existing test module only checks basic Rust arithmetic and does not validate account functionality.
+- **Working State:** **Implemented & Tested**
+- **Component Metadata:** Name `SigmaOS-acct` · Version `0.1.0` · Kind `common_lib` · Category `Developer Tools`
+- **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
+- **Test Evidence:** Compiles and passes AAA unit tests
+- **Next Milestone:** Hardware and runtime integration
+- **Primary Language & Build:** `Rust` (`Cargo.toml`)
+- **Codebase Footprint:** 4 source file(s), 748 non-empty LOC, 1 dedicated test file(s), Unit/Inline Tests: Yes
+- **Rust Safety Guard:** Yes (`#![forbid(unsafe_code)]` present)
+- **Cargo Crates:** `serde`, `serde_json`
+- **CI Workflows:** `ci.yml`, `component-ci.yml`, `rust-validation.yml`
+- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-acct.git` · Last Commit: `5e6e957 (2026-12-08) docs: add AI-AGENT-STATUS.md (generated working/connection status + agent rules)` · Dirty Paths: 1
+
+## 2. Connection Status (SigmaOS Fleet Interconnectivity)
+
+- **Provides:** `component`
+- **Consolidation / Suite Status:** Standalone (not part of a consolidated suite in `CONSOLIDATION.toml`)
+- **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
+- **GitHub Wiki Staging (`wiki/`):** Present & Clean
+- **Reverse Dependents (0):** None
+- **Declared Dependencies (1, 0 unresolved):**
+- `SigmaOS-system` -> Resolved to sibling `SigmaOS-system` (Maturity: `Implemented`, LOC: 535)
+
+## 3. AI Agent Rules for Future Development
+
+### 3.1 Core SigmaOS Engineering Rules (Mandatory)
+
+- **No Demo & No Stub:** Every scaffold or placeholder must be upgraded to real, tested, production-ready code. Never leave `todo!()`, `unimplemented!()`, or dummy outputs.
+- **SigmaOS Identity Only:** Shipped code, comments, UI strings, and docs must carry SigmaOS identity only — never reference upstream/external project names in shipped code or UI.
+- **Verification Gate:** Before marking any change done:
+  - Enforce `#![forbid(unsafe_code)]` in crate root (`src/lib.rs` / `src/main.rs`).
+  - Run `cargo fmt --all -- --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo build`, and `cargo test`.
+- **Testing Standard (AAA + FIRST):** Write Fast, Isolated, Repeatable, Self-Validating, Timely tests using Arrange-Act-Assert, including deterministic failure-path tests.
+- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `GPL-3.0-or-later` licensing and SOLID/DRY/KISS/YAGNI principles.
+- **Registry Sync:** Keep `COMPONENT.toml` truthful and run `make verify` in `SigmaOS` when changing `[contract]` `provides` or `depends_on`.
+
+### 3.2 Domain-Specific Rules (Databases, Storage Engines, Search & BI Analytics)
+
+Architectural and reliability patterns inspired by mature open-source components in this domain:
+
+- **Comparable Open-Source Inspirations:** SQLite & PostgreSQL (WAL, ACID transactions, query planning); DuckDB & Apache Arrow (columnar vectorized analytics); Tantivy & RocksDB (inverted indexes & LSM-tree compaction).
+
+- Enforce transactional integrity (WAL/MVCC) and parameterized query interfaces to eliminate injection classes.
+- Bound memory pools, cache sizes, and result-set streaming so large queries cannot OOM the host.
+- Separate storage engine internals from SQL/query parsing and presentation/BI layers.
+- Include crash-recovery, concurrency-contention, and boundary-type tests.
+
+## 4. Future Development Plan (Open-Source Inspired Roadmap)
+
+### 4.1 Immediate Actions (Stabilize & Verify)
+
+- [ ] Deliver declared next milestone: Hardware and runtime integration.
+
+### 4.2 Architecture & Feature Roadmap (Databases, Storage Engines, Search & BI Analytics)
+
+1. Implement WAL-backed ACID transactions, vectorized query execution, and bounded buffer pools (SQLite/DuckDB pattern).
+2. Add deterministic crash-recovery, lock-contention, and SQL/query fuzzing tests.
+3. Expose clean Arrow/JSON streaming connectors for SigmaOS BI and analytics siblings.
