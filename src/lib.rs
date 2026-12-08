@@ -112,7 +112,7 @@ impl AccountingManager {
             gid,
             start_time: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             end_time: 0,
             cpu_time: 0,
@@ -186,7 +186,7 @@ impl AccountingManager {
             if let Some(record) = self.records.get_mut(index) {
                 record.end_time = std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
-                    .unwrap()
+                    .unwrap_or_default()
                     .as_secs();
                 record.exit_status = exit_status;
 
@@ -261,7 +261,7 @@ impl AccountingManager {
             } else {
                 std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
-                    .unwrap()
+                    .unwrap_or_default()
                     .as_secs()
                     - r.start_time
             }
@@ -277,7 +277,7 @@ impl AccountingManager {
     pub fn clean_old_records(&mut self, max_age_secs: u64) -> usize {
         let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
+            .unwrap_or_default()
             .as_secs();
 
         let initial_len = self.records.len();
