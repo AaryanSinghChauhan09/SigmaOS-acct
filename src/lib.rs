@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-acct — comprehensive accounting component.
 //!
 //! Provides process accounting functionality for tracking system usage,

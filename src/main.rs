@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-acct — process accounting CLI with persistent record store.
 //!
 //! Commands:
