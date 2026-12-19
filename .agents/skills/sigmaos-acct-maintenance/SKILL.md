@@ -1,6 +1,6 @@
 ---
 name: sigmaos-acct-maintenance
-description: Maintain SigmaOS-acct (system): Provides process accounting functionality for tracking system usage, including command execution, resource consumption, and user activity.
+description: "Maintain SigmaOS-acct (system): Provides process accounting functionality for tracking system usage, including command execution, resource consumption, and user activity."
 ---
 
 # SigmaOS-acct Maintenance & Parity Skill
