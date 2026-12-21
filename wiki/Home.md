@@ -4,7 +4,7 @@ This crate is currently an empty no_std library scaffold. It contains no account
 
 ## Overview
 
-`SigmaOS-acct` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-acct` — Provides process accounting functionality for tracking system usage, including command execution, resource consumption, and user activity. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
