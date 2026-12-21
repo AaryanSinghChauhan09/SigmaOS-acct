@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-acct
 - **Description:** Provides process accounting functionality for tracking system usage, including command execution, resource consumption, and user activity.
-- **Implementation:** Rust crate — 2 source file(s), ~752 LOC
+- **Implementation:** Rust — 3 source file(s), ~762 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
+- **Last commit:** docs(readme): regenerate — Quick start + What's next sections (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
