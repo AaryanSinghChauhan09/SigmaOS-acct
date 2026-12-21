@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~752 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** chore: track generated skills/ directory per fleet convention (2026-12-20)
+- **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
