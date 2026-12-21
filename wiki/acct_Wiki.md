@@ -4,7 +4,7 @@ Provides process accounting functionality for tracking system usage, including c
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-acct`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
