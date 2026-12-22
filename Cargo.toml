@@ -3,7 +3,7 @@ name = "sigmaos-acct"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS acct component"
+description = "Provides process accounting functionality for tracking system usage, including command execution, resource consumption, and user activity."
 license = "GPL-3.0-or-later"
 
 [lib]
