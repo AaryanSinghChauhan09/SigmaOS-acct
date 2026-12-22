@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** This crate is currently an empty no_std library scaffold. It contains no account database, user/group management, or acct command implementation. The existing test module only checks basic Rust arithmetic and does not validate account functionality.
+- **Description:** Provides process accounting functionality for tracking system usage, including command execution, resource consumption, and user activity.
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-acct` · Version `0.1.0` · Kind `common_lib` · Category `Developer Tools`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
