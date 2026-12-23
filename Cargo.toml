@@ -5,6 +5,7 @@ edition = "2021"
 authors = ["SigmaOS Contributors"]
 description = "Provides process accounting functionality for tracking system usage, including command execution, resource consumption, and user activity."
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-acct"
 
 [lib]
 name = "sigmaos_acct"
